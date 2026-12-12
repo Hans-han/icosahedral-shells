@@ -1,0 +1,539 @@
+% Standard LaTeX article. Compile main.tex twice. Auxiliary scripts are in anc/.
+\documentclass[11pt,letterpaper]{article}
+\setlength{\textwidth}{438pt}
+\setlength{\textheight}{648pt}
+\setlength{\oddsidemargin}{16pt}
+\setlength{\evensidemargin}{16pt}
+\setlength{\topmargin}{-22pt}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{29pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=7000 \widowpenalty=7000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\pf}{\par\noindent{\itshape Proof.}\enspace}
+\newcommand{\ep}{\unskip\nobreak\hfill\hbox{\vrule height5pt width5pt}\par}
+\newcommand{\RR}{{\mathrm{R}}}
+\newcommand{\AuthorName}{Hans Han}
+\newcommand{\titletext}{A sharp overlap threshold for icosahedral shells\\[3pt] and a density bound for Lennard--Jones clusters}
+\title{A sharp overlap threshold for icosahedral shells and a density bound for Lennard--Jones clusters}
+\author{\AuthorName}
+\date{12 December 2026}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries \titletext\par}
+\vspace{12pt}
+{\large \AuthorName\par}
+\vspace{4pt}
+{\small 12 December 2026\par}
+\end{center}
+\vspace{3pt}
+\begingroup\small
+\leftskip=17pt \rightskip=17pt
+\noindent{\bfseries Abstract.} How closely can two adjacent coordination shells approximate regular icosahedra? For equal template radii, mutual incidence of the centers and a minimum separation of 0.724 radii, we prove that the least possible maximum relative vertex displacement is $(1-2/\sqrt{5})/3$. A 19-point configuration attains the bound. We then study a different criterion based on the Lennard--Jones energy of twelve radial pairs and thirty edges of a degree-five spherical triangulation. We compute its minimum and show that an excess of at most 0.004 separates the radial and outer bond lengths. For arbitrary finite point sets in three dimensions, the fraction of centers admitting such a shell is at most $1/4+1.139\Delta$, where $\Delta$ is the excess of the full energy per particle above its unrestricted infimum. The proof uses rational interval certificates. We ask whether this fraction must tend to zero as $\Delta$ tends to zero.\par
+\endgroup
+\section{Two questions about local order}
+A regular icosahedron places twelve sites at a common distance from a center. A second center at one of these sites may favor the same arrangement. Can the two choices be realized simultaneously? The double icosahedron is a classical cluster motif. Farges and coauthors \cite{double} describe two interpenetrating 13-site units with seven sites in common. Here we take the overlap itself as an unknown and optimize the largest displacement needed to realize it.
+
+There is also an energetic question. A shell whose selected bonds have nearly optimal energy need not come with a prescribed orientation or vertex correspondence. We show that the twelve radii must then be strictly shorter than all thirty selected outer edges. A covering argument turns this length difference into a restriction on the number of such centers.
+
+These questions concern geometric frustration \cite{turci} and the crystallization problem surveyed by Blanc and Lewin \cite{blanc}. In Bravais lattice minimization one restricts competitors to translates of lattices, as in the planar work of Luo and Wei \cite{luo} and their three-dimensional preprint \cite{luo3}. Here the ambient point set can be arbitrary. Our conclusions concern one local event. They do not identify the global ground state.
+
+\subsection{Notation and results}
+An icosahedral template at $A$ consists of the twelve vertices of a regular icosahedron centered at $A$ with circumradius $q$. A realization matches each vertex to a distinct site other than $A$. The error is the largest Euclidean displacement divided by $q$. The two templates may be rotated independently. We require that $B$ be a matched site for $A$ and conversely, and allow the two lists to share sites.
+
+\begin{theorem}[Sharp positional threshold]\label{geo}
+Put $\varepsilon_*=(1-2/\sqrt5)/3$. For any prescribed $\delta$ in
+$[0.724,1-\varepsilon_*]$, require all distinct sites, including both centers, to be at least $\delta q$ apart. The minimum of the larger of the two errors for templates of common radius $q$ is $\varepsilon_*$. A configuration of nineteen sites attains it.
+\end{theorem}
+
+For the energy problem fix the units
+\[
+ V(r)=r^{-12}-2r^{-6},\qquad g(r)=1+V(r)=(r^{-6}-1)^2 .
+\]
+For a nonempty finite set $X\subset\RR^3$, let $N=|X|$ and write
+\[
+ E(X)=\sum_{\{x,y\}\subset X}V(|x-y|),\qquad
+ \mu=\inf_{0<|Y|<\infty} E(Y)/|Y|,\qquad \Delta_X=E(X)/N-\mu .
+\]
+Pairs are unordered. Stability, $\mu>-\infty$, follows for instance from \cite{yuh}. The reference value $\mu$ includes all particle numbers.
+
+Choose twelve sites about a center and translate the center to the origin. Write $x_i=r_i u_i$ with $|u_i|=1$. Assume the distinct directions $u_i$ carry a triangulation of the sphere by nondegenerate triangles bounded by shorter great-circle arcs, with disjoint interiors. Each triangle is the intersection of the sphere with the positive cone on its vertices. Require every vertex to have degree five. There are thirty edges $T$ and twenty faces. Put
+\[
+ s_{ij}=|u_i-u_j|^2,\qquad \ell_{ij}=|x_i-x_j|,\qquad
+ C=\sum_{i=1}^{12}g(r_i)+\sum_{ij\in T}g(\ell_{ij}).
+\]
+Thus $C-42$ is the energy of the selected pairs. The other 36 pairs within these thirteen sites enter $E$, but are absent from $C$. No assumption is made that the twelve sites are nearest neighbors.
+
+\begin{theorem}[Local energy and frequency]\label{freq}
+Let
+\[
+ s_0=2-2/\sqrt5,\qquad f(s)=\frac{2(s^3-1)^2}{5+2s^6},
+ \qquad C_*=30 f(s_0).
+\]
+The minimum of $C$ is $C_*=0.85597326\ldots$, attained by a scaled regular icosahedron. Call a center good if it admits at least one such triangulated shell with $C\le C_*+0.004$. In every qualifying shell,
+\begin{equation}\label{ranges}
+ 0.94<r_i<0.99,\qquad 0.995<\ell_{ij}<1.055\quad(ij\in T).
+\end{equation}
+Let $G(X)$ count good centers once each. If the separation of $X$ is at least $0.68$, distinct good centers have distance greater than $1.46$ and $G(X)\le N/4$. Without a separation hypothesis,
+\begin{equation}\label{main}
+ G(X)/N\le 1/4+1.139\,\Delta_X .
+\end{equation}
+\end{theorem}
+
+The positional and energy criteria are different. Theorem~\ref{freq} does not require a fit to a template. Its constants, apart from the minimum $C_*$, are sufficient bounds. Only the first theorem asserts a sharp overlap threshold.
+
+\section{The optimal displacement}
+\pf Normalize $q=1$, and set
+\[
+ t=|A-B|,\quad c=1/\sqrt5,\quad h=2/\sqrt5 .
+\]
+With a vertex as north pole, the two pentagonal rings have heights $c,-c$, radius $h$, and azimuths staggered by $\pi/5$. This follows by taking the inner product of adjacent unit vertices, which is $c$.
+
+Suppose the maximum error $\varepsilon$ is at most $\varepsilon_*$. Then $1-\varepsilon\le t\le1+\varepsilon$. Temporarily rotate the first template by the smallest angle taking the designated polar direction to $AB$, and dilate it by $t$. Its pole now coincides with $B$. For a unit vector at angle $\beta$ to the rotation axis the squared displacement is
+\[
+ (1-t)^2+2t(1-\cos\theta)\sin^2\beta ,
+\]
+where $\theta$ is the rotation angle. The designated pole realizes the maximum, so every vertex moves by at most $\varepsilon$. Do the same at $B$. The distance between each matched site and its adjusted vertex is at most $2\varepsilon$.
+
+Pair the two inward rings by a cyclic shift in a common azimuthal coordinate. Each azimuthal difference is at most $\pi/5$. Each paired distance between actual sites is bounded above by
+\[
+ t\sqrt{(1-2c)^2+4h^2\sin^2(\pi/10)}+4\varepsilon
+ \le (1+\varepsilon_*)\sqrt{3-6/\sqrt5}+4\varepsilon_*<0.724 .
+\]
+Separation forces five coincidences. In particular the two inward rings use exactly the same five actual sites.
+
+Return to the original unit templates. Use axial coordinates $0,t$ for the centers. The ideal first ring has mean axial coordinate at most $c$, while the other has mean at least $t-c$, irrespective of tilt. The five shared sites have just one mean. Consequently
+\[
+ t-c-\varepsilon\le c+\varepsilon,\qquad
+ 1-\varepsilon\le t\le2c+2\varepsilon .
+\]
+This proves the lower bound. At equality both axes align with the line of centers and $t=1-\varepsilon_*$.
+
+For the construction, take this value of $t$. Put four axial sites at heights $-1,0,t,t+1$ and three rings, as in Figure~1. A ring at height $z$ and offset $\phi$ consists of the five points $(h\cos\alpha,h\sin\alpha,z)$ with $\alpha=\phi+2\pi k/5$, $0\le k<5$. Use
+\[
+ (z,\phi)=(-c,\pi/5),\qquad(t/2,0),\qquad(t+c,\pi/5).
+\]
+Both inward polar displacements are $1-t$, and the inward rings move by $t/2-c$. Both equal $\varepsilon_*$. The two centers and the five ring sites give the seven common sites of the two 13-point units. Within a ring the shortest chord exceeds one. Between adjacent rings the squared distance is at least
+$(c+t/2)^2+2h^2(1-\cos(\pi/5))>1$. The two outer rings differ in height by more than one. The squared distance from an axial site to a ring is at least $h^2+c^2=1$. Thus the minimum separation is $t$, as asserted.\ep
+
+\par\noindent\begin{minipage}{\linewidth}
+\noindent\hspace*{32pt}
+\setlength{\unitlength}{0.88pt}
+\begin{picture}(420,143)
+\put(109,134){\makebox(0,0){\small\bfseries Side projection}}
+\put(318,134){\makebox(0,0){\small\bfseries View along the axis}}
+\put(92,9){\rule{0.24pt}{1.4pt}}
+\put(92,13){\rule{0.24pt}{1.4pt}}
+\put(92,17){\rule{0.24pt}{1.4pt}}
+\put(92,21){\rule{0.24pt}{1.4pt}}
+\put(92,25){\rule{0.24pt}{1.4pt}}
+\put(92,29){\rule{0.24pt}{1.4pt}}
+\put(92,33){\rule{0.24pt}{1.4pt}}
+\put(92,37){\rule{0.24pt}{1.4pt}}
+\put(92,41){\rule{0.24pt}{1.4pt}}
+\put(92,45){\rule{0.24pt}{1.4pt}}
+\put(92,49){\rule{0.24pt}{1.4pt}}
+\put(92,53){\rule{0.24pt}{1.4pt}}
+\put(92,57){\rule{0.24pt}{1.4pt}}
+\put(92,61){\rule{0.24pt}{1.4pt}}
+\put(92,65){\rule{0.24pt}{1.4pt}}
+\put(92,69){\rule{0.24pt}{1.4pt}}
+\put(92,73){\rule{0.24pt}{1.4pt}}
+\put(92,77){\rule{0.24pt}{1.4pt}}
+\put(92,81){\rule{0.24pt}{1.4pt}}
+\put(92,85){\rule{0.24pt}{1.4pt}}
+\put(92,89){\rule{0.24pt}{1.4pt}}
+\put(92,93){\rule{0.24pt}{1.4pt}}
+\put(92,97){\rule{0.24pt}{1.4pt}}
+\put(92,101){\rule{0.24pt}{1.4pt}}
+\put(92,105){\rule{0.24pt}{1.4pt}}
+\put(92,109){\rule{0.24pt}{1.4pt}}
+\put(92,113){\rule{0.24pt}{1.4pt}}
+\put(92,117){\rule{0.24pt}{1.4pt}}
+\put(92.00,9.00){\makebox(0,0){$\bullet$}}
+\put(145.00,9.00){\makebox(0,0){\small $-1$}}
+\put(92.00,45.00){\makebox(0,0){$\bullet$}}
+\put(145.00,45.00){\makebox(0,0){\small $A$}}
+\put(92.00,79.73){\makebox(0,0){$\bullet$}}
+\put(145.00,79.73){\makebox(0,0){\small $B$}}
+\put(92.00,115.73){\makebox(0,0){$\bullet$}}
+\put(145.00,115.73){\makebox(0,0){\small $t+1$}}
+\put(145.00,28.90){\makebox(0,0){\small $-c$}}
+\put(112.06,28.90){\makebox(0,0){$\circ$}}
+\put(74.24,28.90){\makebox(0,0){$\circ$}}
+\put(60.97,28.90){\makebox(0,0){$\circ$}}
+\put(90.58,28.90){\makebox(0,0){$\circ$}}
+\put(122.15,28.90){\makebox(0,0){$\circ$}}
+\put(145.00,62.37){\makebox(0,0){\small $t/2$}}
+\put(123.03,62.37){\makebox(0,0){$\bullet$}}
+\put(93.42,62.37){\makebox(0,0){$\bullet$}}
+\put(61.85,62.37){\makebox(0,0){$\bullet$}}
+\put(71.94,62.37){\makebox(0,0){$\bullet$}}
+\put(109.76,62.37){\makebox(0,0){$\bullet$}}
+\put(145.00,95.83){\makebox(0,0){\small $t+c$}}
+\put(112.06,95.83){\makebox(0,0){$\circ$}}
+\put(74.24,95.83){\makebox(0,0){$\circ$}}
+\put(60.97,95.83){\makebox(0,0){$\circ$}}
+\put(90.58,95.83){\makebox(0,0){$\circ$}}
+\put(122.15,95.83){\makebox(0,0){$\circ$}}
+\put(369.00,64.00){\makebox(0,0){$\bullet$}}
+\put(359.26,93.98){\makebox(0,0){$\circ$}}
+\put(333.76,112.50){\makebox(0,0){$\bullet$}}
+\put(302.24,112.50){\makebox(0,0){$\circ$}}
+\put(276.74,93.98){\makebox(0,0){$\bullet$}}
+\put(267.00,64.00){\makebox(0,0){$\circ$}}
+\put(276.74,34.02){\makebox(0,0){$\bullet$}}
+\put(302.24,15.50){\makebox(0,0){$\circ$}}
+\put(333.76,15.50){\makebox(0,0){$\bullet$}}
+\put(359.26,34.02){\makebox(0,0){$\circ$}}
+\put(368.44,68.00){\rule{0.80pt}{0.24pt}}
+\put(367.97,71.98){\rule{0.80pt}{0.24pt}}
+\put(367.19,75.91){\rule{0.80pt}{0.24pt}}
+\put(366.10,79.76){\rule{0.80pt}{0.24pt}}
+\put(364.72,83.52){\rule{0.80pt}{0.24pt}}
+\put(363.04,87.15){\rule{0.80pt}{0.24pt}}
+\put(361.08,90.65){\rule{0.80pt}{0.24pt}}
+\put(356.38,97.12){\rule{0.80pt}{0.24pt}}
+\put(353.66,100.06){\rule{0.80pt}{0.24pt}}
+\put(350.72,102.78){\rule{0.80pt}{0.24pt}}
+\put(347.58,105.26){\rule{0.80pt}{0.24pt}}
+\put(344.25,107.48){\rule{0.80pt}{0.24pt}}
+\put(340.75,109.44){\rule{0.80pt}{0.24pt}}
+\put(337.12,111.12){\rule{0.80pt}{0.24pt}}
+\put(329.51,113.59){\rule{0.80pt}{0.24pt}}
+\put(325.58,114.37){\rule{0.80pt}{0.24pt}}
+\put(321.60,114.84){\rule{0.80pt}{0.24pt}}
+\put(317.60,115.00){\rule{0.80pt}{0.24pt}}
+\put(313.60,114.84){\rule{0.80pt}{0.24pt}}
+\put(309.62,114.37){\rule{0.80pt}{0.24pt}}
+\put(305.69,113.59){\rule{0.80pt}{0.24pt}}
+\put(298.08,111.12){\rule{0.80pt}{0.24pt}}
+\put(294.45,109.44){\rule{0.80pt}{0.24pt}}
+\put(290.95,107.48){\rule{0.80pt}{0.24pt}}
+\put(287.62,105.26){\rule{0.80pt}{0.24pt}}
+\put(284.48,102.78){\rule{0.80pt}{0.24pt}}
+\put(281.54,100.06){\rule{0.80pt}{0.24pt}}
+\put(278.82,97.12){\rule{0.80pt}{0.24pt}}
+\put(274.12,90.65){\rule{0.80pt}{0.24pt}}
+\put(272.16,87.15){\rule{0.80pt}{0.24pt}}
+\put(270.48,83.52){\rule{0.80pt}{0.24pt}}
+\put(269.10,79.76){\rule{0.80pt}{0.24pt}}
+\put(268.01,75.91){\rule{0.80pt}{0.24pt}}
+\put(267.23,71.98){\rule{0.80pt}{0.24pt}}
+\put(266.76,68.00){\rule{0.80pt}{0.24pt}}
+\put(266.76,60.00){\rule{0.80pt}{0.24pt}}
+\put(267.23,56.02){\rule{0.80pt}{0.24pt}}
+\put(268.01,52.09){\rule{0.80pt}{0.24pt}}
+\put(269.10,48.24){\rule{0.80pt}{0.24pt}}
+\put(270.48,44.48){\rule{0.80pt}{0.24pt}}
+\put(272.16,40.85){\rule{0.80pt}{0.24pt}}
+\put(274.12,37.35){\rule{0.80pt}{0.24pt}}
+\put(278.82,30.88){\rule{0.80pt}{0.24pt}}
+\put(281.54,27.94){\rule{0.80pt}{0.24pt}}
+\put(284.48,25.22){\rule{0.80pt}{0.24pt}}
+\put(287.62,22.74){\rule{0.80pt}{0.24pt}}
+\put(290.95,20.52){\rule{0.80pt}{0.24pt}}
+\put(294.45,18.56){\rule{0.80pt}{0.24pt}}
+\put(298.08,16.88){\rule{0.80pt}{0.24pt}}
+\put(305.69,14.41){\rule{0.80pt}{0.24pt}}
+\put(309.62,13.63){\rule{0.80pt}{0.24pt}}
+\put(313.60,13.16){\rule{0.80pt}{0.24pt}}
+\put(317.60,13.00){\rule{0.80pt}{0.24pt}}
+\put(321.60,13.16){\rule{0.80pt}{0.24pt}}
+\put(325.58,13.63){\rule{0.80pt}{0.24pt}}
+\put(329.51,14.41){\rule{0.80pt}{0.24pt}}
+\put(337.12,16.88){\rule{0.80pt}{0.24pt}}
+\put(340.75,18.56){\rule{0.80pt}{0.24pt}}
+\put(344.25,20.52){\rule{0.80pt}{0.24pt}}
+\put(347.58,22.74){\rule{0.80pt}{0.24pt}}
+\put(350.72,25.22){\rule{0.80pt}{0.24pt}}
+\put(353.66,27.94){\rule{0.80pt}{0.24pt}}
+\put(356.38,30.88){\rule{0.80pt}{0.24pt}}
+\put(361.08,37.35){\rule{0.80pt}{0.24pt}}
+\put(363.04,40.85){\rule{0.80pt}{0.24pt}}
+\put(364.72,44.48){\rule{0.80pt}{0.24pt}}
+\put(366.10,48.24){\rule{0.80pt}{0.24pt}}
+\put(367.19,52.09){\rule{0.80pt}{0.24pt}}
+\put(367.97,56.02){\rule{0.80pt}{0.24pt}}
+\put(368.44,60.00){\rule{0.80pt}{0.24pt}}
+\put(318.00,64.00){\makebox(0,0){$\bullet$}}
+\end{picture}\par\smallskip
+\noindent{\small\bfseries Figure 1.}\ {\small The nineteen sites at equality. Solid points mark the axis and the common ring. Open points mark the outer rings, which coincide in the axial view. The five inner azimuths bisect the outer gaps.}
+\end{minipage}\par
+
+\section{Energy on a spherical triangulation}
+The first reduction involves only one triangle in space. The second uses all twenty solid angles simultaneously.
+
+\subsection{A bound for one edge}
+Assign to each edge $e=ij$ the cost
+\[
+ c_e=g(\ell_{ij})+\{g(r_i)+g(r_j)\}/5 .
+\]
+The degree assumption gives $\sum_e c_e=C$. Suppress the indices and write
+\[
+ s=s_{ij},\quad z=s^3,\quad a=r_i^{-6},\quad b=r_j^{-6},\quad
+ x=\sqrt{ab},\quad y=\ell_{ij}^{-6}.
+\]
+The identity $\ell_{ij}^2=(r_i-r_j)^2+r_ir_js$ implies $x\ge zy$.
+
+\begin{lemma}\label{edge}
+For $s\ge1$, one has $c_e\ge f(s)$. Write
+$y_*=(5+2z)/(5+2z^2)$ and $x_*=zy_*$. For $x\ge1/2$ the following decomposition has nonnegative terms.
+\begin{eqnarray*}
+ c_e-f(s)&=&0.4(x-x_*)^2+(y-y_*)^2+0.8(x_*-1)(x-zy)\\
+ &&{}+(a+b-2x)(a+b+2x-2)/5 .
+\end{eqnarray*}
+\end{lemma}
+\pf The last term is the difference between the radial contribution and $0.4(x-1)^2$. Expand the remaining quadratic around $(x_*,y_*)$, using $2(y_*-1)=-0.8z(x_*-1)$. Since $z\ge1$, one has $x_*\ge1$. If $x<1/2$, use instead $(1-y)^2\ge(1-1/z)^2\ge f(s)$.\ep
+
+\subsection{A bound for one face}
+Let $m$ be the mean of the three squared chord lengths $s$ on a face. For $0\le m\le2$ its solid angle satisfies
+\begin{equation}\label{area}
+ \Omega\le F(m),\qquad F(s)=3\arccos\frac{2-s}{4-s}-\pi .
+\end{equation}
+Indeed, the Gram matrix $D$ of the three directions gives
+$\tan(\Omega/2)=\sqrt{\det D}/(4-3m/2)$ by the solid-angle formula \cite{solid}. The denominator is positive, so $0<\Omega<\pi$. In an orthonormal basis starting with $(1,1,1)/\sqrt3$ the first diagonal entry of $D$ is $3-m$ and the other two sum to $m$. Hadamard's inequality yields $\det D\le(3-m)(m/2)^2$. Equal pairwise inner products attain this bound. The spherical cosine rule and spherical excess for that equilateral face give (\ref{area}).
+
+In particular, $F(s_0)=\pi/5$ by the regular icosahedron, and
+\[
+ F'(s)=\frac{3}{(4-s)\sqrt{3-s}} .
+\]
+The function is increasing and convex on $[0,2]$. If every $s\le2$, apply convexity to each face and count each edge twice to obtain
+\begin{equation}\label{sum}
+ 4\pi\le\frac{2}{3}\sum_{e\in T} F(s_e),\qquad
+ \sum_{e\in T}F(s_e)\ge30F(s_0).
+\end{equation}
+Even without that restriction, some $s_e\ge s_0$, since otherwise all twenty face areas would be smaller than $\pi/5$.
+
+\subsection{Controlling the longest edge}
+\begin{lemma}\label{long}
+If $C\le0.86$, all squared chord lengths are smaller than two.
+\end{lemma}
+\pf Suppose one has value $S\ge2$. Since $f$ increases on $[1,\infty)$,
+\[
+ f(2)=14/19,\qquad f(2.5)>0.86,\qquad f(1.24)+f(2)>0.86 ,
+\]
+Lemma~\ref{edge} implies $S<2.5$ and all other values are below $1.24$. Every face therefore has $m\le1.66$. For $w_+=\max(w,0)$, use
+\[
+ F(m)\le F(1)+0.90(m-1)_+,\qquad
+ f(s)\ge 2.3(s-1)^2\quad(1\le s\le1.24).
+\]
+The first inequality uses convexity between 1 and 1.66. Numerical inequalities in this section are certified in Section~\ref{checks}. Sum over faces, using $(m-1)_+\le\sum_{\mathrm{face}}(s-1)_+/3$. Cauchy--Schwarz on the other 29 edges gives
+\[
+ 2.30<30(F(s_0)-F(1))
+ \le0.90\left(S-1+\sqrt{29(0.86-f(S))/2.3}\right).
+\]
+On $[2,2.25]$ and $[2.25,2.5]$ substitute the right endpoint into the linear term and the left into $f$. The bounds are smaller than $2.247$ and $2.018$, respectively. Both contradict the strict lower bound.\ep
+
+\subsection{A supporting line and quantitative rigidity}
+Put $\lambda=f'(s_0)/F'(s_0)$ and
+\[
+ d_e=c_e-f(s_0)-\lambda\{F(s_e)-F(s_0)\}.
+\]
+The following scalar inequalities are proved by the interval comparisons in Section~\ref{checks}. For $0\le s_e\le2$,
+\begin{eqnarray}
+ d_e&\ge&0.05(s_e-s_0)^2,\label{weak}\\
+ d_e&>&0.004\qquad (s_e\le1\ \hbox{or}\ s_e\ge1.2),\label{outside}\\
+ d_e&\ge&c_e-f(s_e)+(s_e-s_0)^2\qquad(1\le s_e\le1.2).\label{inside}
+\end{eqnarray}
+Here the width of the central interval is chosen to retain positive curvature. The weaker estimate (\ref{weak}) suffices for minimization, whereas (\ref{inside}) gives narrow length ranges.
+
+\begin{proposition}\label{rigid}
+Every shell in Theorem~\ref{freq} satisfies
+\[
+ C\ge C_*+\min\left\{0.004,\ 0.05\sum_{e\in T}(s_e-s_0)^2\right\}.
+\]
+\end{proposition}
+\pf If $C>0.86$, use $C_*+0.004<0.86$. Otherwise Lemma~\ref{long} and (\ref{sum}) give $\sum_e d_e\le C-C_*$, and (\ref{weak}) gives the assertion. At a regular icosahedron with radius $(s_0^3 y_*)^{-1/6}$, where $y_*$ is evaluated at $s_0$, all the terms in the decomposition of Lemma~\ref{edge} vanish. This gives equality $C=C_*$. The radius is about $0.9696624$ and the outer edge length about $1.0195634$.\ep
+
+\subsection{Length ranges in Theorem~\ref{freq}} In a qualifying shell, each $d_e\le0.004$. By (\ref{outside}) and (\ref{inside}) every $s$ belongs to $(1.04,1.17)$. Each vertex is incident to at least one edge with $d_e\le0.0008$, hence with $1.077<s<1.134$. Also $x\ge1/2$ on all edges, since otherwise $(1-y)^2>1/4$ while $c_e\le f(1.17)+0.004<1/4$.
+
+On the full interval $0.809<y_*<0.963$. Since $|y-y_*|<0.064$, we have $0.995<\ell_{ij}<1.055$. For the chosen edge at each vertex, $1.15<x_*<1.25$ and $1.10<x<1.30$. Use $a+b-2x=(a-x)^2/a$ in Lemma~\ref{edge} to get
+\[
+ 0.0008\ge0.4(x-x_*)^2+(0.48/a)(a-x)^2 .
+\]
+If $a\le1.063$, the right side is at least $0.2(1.15-1.063)^2>0.0008$. If $a\ge1.449$, the second term is at least $0.48(1.449-1.30)^2/1.449>0.0008$, since $(a-1.30)^2/a$ increases there. Thus $0.94<r_i<0.99$, proving (\ref{ranges}).\ep
+
+\section{Counting centers in an arbitrary set}
+\subsection{The separated case}
+Take one qualifying shell about each good center. Every unit direction lies in a face and thus equals $v/|v|$ for a convex combination $v$ of the three vertex directions. If the weights are $w_i$, then
+\[
+ |v|^2=1-\sum_{i<j}w_iw_js_{ij}>1-1.17/3
+\]
+because $\sum_{i<j}w_iw_j\le1/3$. Some vertex has inner product at least $|v|>0.781$ with this direction.
+
+Assume the minimum separation is at least $0.68$. For any other site at distance $t$ from the center, one shell vertex at radius $r$ has squared distance to that site at most $t^2+r^2-2(0.781)tr$. This quantity is separately convex. At all four corners of $[0.68,1.055]\times[0.94,0.99]$ it is less than $0.68^2$. Hence every other site within distance $1.055$ belongs to the shell.
+
+Suppose two good centers $A,B$ have distance at most $1.055$. Each must lie on the other's shell. A vertex $P$ adjacent to $B$ on the shell about $A$ satisfies $0.995<|P-B|<1.055$. The covering conclusion at $B$ gives $|P-B|<0.99$, a contradiction. If $1.055<|A-B|\le1.46$, the same corner test on $[1.055,1.46]\times[0.94,0.99]$ puts some vertex of the first shell at distance less than $0.94$ from $B$. This too is impossible.
+
+From a shared vertex the vectors to distinct incident centers have strictly negative pairwise inner products, since $2(0.99)^2<1.46^2$. At most four such vectors exist in $\RR^3$. Indeed, an affine dependence among five would equate two positive linear combinations on disjoint supports. Their inner product would be both negative and a squared norm. No good center serves as a shell vertex. Counting incidences now gives $12G\le4(N-G)$.
+
+\subsection{Removing the separation hypothesis}
+Let $M$ count the unordered pairs at distance at most $0.68$. Process these pairs in any order, deleting one endpoint when both survive. If $m$ sites were deleted, $m\le M$. Good centers with all their chosen vertices still present number at most $(N-m)/4$. At most $m$ centers were themselves deleted.
+
+For each deleted site, consider the surviving centers that used it as a shell vertex. They are separated by more than $0.68$ and lie at radii in $(0.94,0.99)$ about it. Their directions have pairwise squared chord distance greater than
+\[
+ D_0=(0.68^2-0.05^2)/0.99^2.
+\]
+Caps with angular radius $\arcsin(\sqrt{D_0}/2)$ have disjoint interiors. Each has area $2\pi(1-\sqrt{1-D_0/4})>2\pi(1-0.94)$, so there are at most 33. We conclude that
+\begin{equation}\label{count}
+ G\le (N-m)/4+m+33m\le N/4+33.75M .
+\end{equation}
+
+The following estimate concerns the full pair potential. Its proof in Section~\ref{short} uses a separate finite certificate.
+\begin{proposition}[Short pairs]\label{sp}
+For every nonempty finite $X\subset\RR^3$,
+\[
+ 5000\sum_{\{x,y\}\subset X}(0.757-|x-y|)_+^2\le N\Delta_X.
+\]
+\end{proposition}
+Every pair counted by $M$ costs at least $29.645$ in this estimate. Inserting $M\le N\Delta_X/29.645$ into (\ref{count}) proves (\ref{main}) and completes Theorem~\ref{freq}. The argument uses no independence assumption. In particular, $G/N$ is the probability of selecting a good center uniformly from a fixed set.
+
+\section{A constrained energy question}
+For $0<p\le1$, define a lower envelope, with the empty infimum equal to $+\infty$,
+\[
+ B(p)=\inf\{\Delta_X:0<|X|<\infty,\ G(X)\ge p|X|\}.
+\]
+Theorem~\ref{freq} yields $B(p)\ge (p-1/4)_+/1.139$. This bound is informative at positive excess only for $p>1/4$. Whether that threshold can be reduced is a different question from determining the sharp displacement in Theorem~\ref{geo}.
+
+\begin{conjecture}[Vanishing frequency]\label{cj}
+For every $p>0$ with $p\le1$, one has $B(p)>0$.
+\end{conjecture}
+
+Equivalently, $G(X_n)/|X_n|$ would tend to zero along every sequence with $\Delta_{X_n}\to0$. Indeed, a failure of either statement gives a fixed $p>0$ and a sequence violating the other. The problem is nonvacuous at small $p$. Let $Z$ be the regular thirteen-site example of Proposition~\ref{rigid}. For $0<p\le1/13$,
+\[
+ B(p)\le13p\,\Delta_Z.
+\]
+To see this, take distant copies of $Z$ and of a finite set with energy per particle arbitrarily close to $\mu$. Choose the fraction of particles in copies of $Z$ at least $13p$ and arbitrarily close to it. All selected centers remain good because their defining shells persist. Cross energies tend to zero as the copies separate, for each fixed finite collection. Taking the successive infima proves the bound, with $p=1/13$ immediate. Thus a uniform positive gap independent of $p$ cannot hold.
+
+The unresolved issue is whether a positive density of locally favorable shells forces a cost in the unselected pairs. Even a proof of Conjecture~\ref{cj} would leave other local arrangements and their large-scale compatibility to be analyzed.
+
+\section{Finite checks for the shell estimates}\label{checks}
+All terminating decimals used in comparisons are rational. We give the interval rules so that the finite steps can be reproduced without a numerical optimizer. The files in the ancillary directory implement these rules.
+
+\subsection{The scalar inequalities}
+Use lower and upper bounds on $\sqrt w$ obtained by rounding down to multiples of $10^{-14}$ and adding one unit for the upper bound. For rational $w\ge0$ the lower numerator is the integer square root of $\lfloor10^{28}w\rfloor$. Direct substitution gives
+\[
+ 1.10557280<s_0<1.10557282,\quad
+ 0.7041<\lambda<0.7042,\quad
+ 0.85597326<C_*<0.85597327.
+\]
+Write $L(s)=f(s_0)+\lambda(F(s)-F(s_0))$. For $0\le s\le1$,
+$L(s)+0.05(s-s_0)^2$ increases, by $\lambda F'(0)>0.1s_0$. Also
+$L(1)\le f(s_0)-\lambda(s_0-1)F'(1)<-0.004$, and adding $0.05(1-s_0)^2$ still gives a negative number. Use $c_e\ge0$.
+
+For $1\le s\le1.2$ set $D=5+2s^6$ and $J=12s^2(s^3-1)(5+2s^3)$. Then $f'=J/D^2$. On each interval $[l,u]$ of length $0.001$ in this range the checker verifies
+\[
+ \frac{J'(l)}{D(u)^2}-\frac{24J(u)u^5}{D(l)^3}
+ -\lambda F'(u)\left(\frac1{4-u}+\frac1{2(3-u)}\right)-0.1>2 .
+\]
+Here $J,J',D,F',F''$ are increasing on this interval. Thus $f-L$ is bounded below by $(s-s_0)^2$, by tangency at $s_0$. This proves (\ref{inside}) and (\ref{weak}) there.
+
+On the 800 intervals $[l,u]$ of length $0.001$ from $1.2$ to $2$, bound $f$ below by $f(l)$ and $F(s)-F(s_0)$ above by the right rectangle sum $R(1.105,u)$ for $F'$ with mesh $0.001$. Round each derivative upper bound up to a multiple of $10^{-10}$. The two checks can be written together as
+\[
+ f(l)-f(s_0)-\lambda R(1.105,u)>
+ \max\{0.004,0.05(u-s_0)^2\}.
+\]
+This proves the remaining parts of (\ref{weak}) and (\ref{outside}).
+
+For Lemma~\ref{long}, the same sum gives $R(1,1.66)<0.90(0.66)$. The left rectangle sum from 1 to 1.105, with the last piece bounded below by $(s_0-1.105)F'(1.105)$, exceeds $2.30/30$. For $1\le s\le1.24$, the 240 intervals of the same mesh satisfy $2(1+l+l^2)^2/(5+2u^6)>2.3$. This proves the stated bound after multiplication by $(s-1)^2$.
+
+For the estimates of $x_*,y_*$ use mesh $10^{-4}$ on each of the two specified intervals. On $[l,u]$ put $p=l^3,q=u^3$. Enclose $y_*$ between $(5+2p)/(5+2q^2)$ and $(5+2q)/(5+2p^2)$, then multiply the interval by $[p,q]$ to enclose $x_*$. The rest of the geometric checks use endpoint substitutions and the preceding square-root rule.
+
+\section{A certificate for short pairs}\label{short}
+We prove Proposition~\ref{sp}. The use of a radial majorant is related to the stability argument of Yuhjtman \cite{yuh}. Here a modified potential and a force projection give a penalty for every short pair, even away from equilibrium.
+
+\subsection{Reduction to a minimizing configuration}
+Set $b=0.757$, $W(r)=5000(b-r)_+^2$ and $P=V-W$. Write $E_P$ for the sum of $P$ over unordered pairs. Suppose some set of at most $N$ particles has mean $P$-energy below $\mu$. Minimize the mean $P$-energy over all nonempty sets with at most $N$ sites. This infimum $m$ is attained. Indeed, pass to a sequence of fixed cardinality for which all distances converge in $[0,\infty]$. The divergent core and bounded negative part exclude collisions. Partition the sites by finite limiting distance. After translations and subsequences each class converges and cross interactions vanish. The limiting mean is a weighted average of the class means, so at least one class attains $m$.
+
+We have $\mu<-8.60$. Use the face-centered cubic lattice of integer triples with even coordinate sum divided by $\sqrt2$. Write $A,B$ for the sums of $r^{-6},r^{-12}$ about the origin over $0<r\le10$. Enumeration within $[-20,20]^3$ in integer coordinates gives $2B>A$ and $A^2>17.2B$. At scale $(B/A)^{1/6}$ the truncated energy per site is $-A^2/(2B)<-8.60$, and the omitted interactions are negative. Growing finite cubes converge to the lattice energy per site by absolute summability.
+
+Let $Y$ attain $m<\mu$. It has at least two points. Deleting any $x$ and comparing means gives
+\begin{equation}\label{incident}
+ U_x=\sum_{z\in Y\setminus\{x\}}P(|z-x|)\le m<-8.60 .
+\end{equation}
+Each site is also in force balance, since $P$ is continuously differentiable away from zero. We shall prove that the shortest distance $s$ in $Y$ is greater than $b$. This would imply $E_P(Y)=E(Y)$, contradicting $m<\mu$.
+
+\subsection{Initial exclusion}
+For $2c^2\le s^2$ put $K_c(v)=(1-|v|^2/c^2)_+$ and $I_c=8\pi c^3/15$, its integral. Then
+\begin{equation}\label{pack}
+ \sum_{z\in Y} K_c(v-z)\le1 .
+\end{equation}
+For the $n$ positive terms, $n\sum_z|v-z|^2\ge\sum_{i<j}|z_i-z_j|^2\ge n(n-1)s^2/2$. Integration gives $\sum_z(K_c*\nu)(z)\le\nu(\RR^3)$ for every finite positive measure $\nu$.
+
+The checker verifies $P(r)>0$ on $(0,b]$ and $(P(r)+8.60)r^3>27$ on $(0,0.65]$ by clearing denominators. Assume $s\le0.65$ and translate one endpoint to zero. Set
+\[
+ c=0.707s,\qquad \tau=(11/5)^{1/6},\qquad
+ A_0=360\tau/121,\qquad B_0=25/11 .
+\]
+Define $H(r)=A_0/r-B_0$ for $0<r\le\tau$, and $H(r)=2r^{-6}-r^{-12}$ for $r\ge\tau$. This nonnegative function dominates $(-P)_+$. Indeed, the first branch is the tangent majorant of $2u^6-u^{12}$ in $u=1/r$ on $u\ge1/\tau$. The two branches match to first order. Away from zero $H$ is subharmonic, since the inner part is harmonic and the outer Laplacian is $60r^{-8}-132r^{-14}\ge0$.
+
+Take $\nu$ of density $H(|v|)/I_c$ on $|v|\ge a_0=0.43$, zero elsewhere. For $r\ge2^{-1/6}$, $r-c>0.43$, so radial averaging against $K_c/I_c$ dominates the center value by subharmonicity. For smaller $r$ the attractive part vanishes. Therefore $K_c*\nu$ majorizes $(-P)_+$ at nonzero sites. Direct integration gives
+\[
+ \nu(\RR^3)=\frac{15}{2c^3}
+ \left\{\frac{A_0}2(\tau^2-a_0^2)-\frac{B_0}3(\tau^3-a_0^3)
+ +\frac{2}{3\tau^3}-\frac{1}{9\tau^9}\right\}<27s^{-3},
+\]
+using $1.1404<\tau<1.1405$. Retaining the positive shortest pair, (\ref{pack}) now yields $U_0\ge P(s)-\nu(\RR^3)>-8.60$, a contradiction.
+
+\subsection{Ten intervals and the force projection}
+Place a shortest pair at $0,se$ with $|e|=1$. Suppose $d\le s\le a\le b$. Write $Y'=Y\setminus\{0,se\}$. At any $z\in Y'$ put $r=|z|$ and $t=e\cdot z/r$. Since $|z-se|\ge s$, one has $-1\le t\le\min(1,r/(2d))$ and $r\ge d$. With $k=20$, projection of force balance along $e$ gives
+\[
+ U_0=P(s)-P'(s)/k-\sum_{z\in Y'} H_1(r,t),
+ \qquad H_1(r,t)=-P(r)+tP'(r)/k.
+\]
+We construct $\nu$ with $K_c*\nu\ge H_1$ on this domain, total mass $M$ and $(K_c*\nu)(se)\ge J_0$. By (\ref{pack}) this implies
+\begin{equation}\label{force}
+ U_0\ge P(s)-P'(s)/k-M+J_0 .
+\end{equation}
+
+The ancillary file \texttt{force\_data.txt} contains ten rows $(D,A,C,L,m)$.
+Divide the first three integers by $10^4$ to obtain $d,a,c$, and put $R=L/10$. The list $m$, divided by $10^5$, consists of a vector of nonnegative $p_j$ followed by a vector of nonnegative $q_j$ of the same length. Indexing starts at zero, with $w_j=(6+j)/10$. The successive endpoints are
+\[
+ 0.6500,\ 0.6852,\ 0.7166,\ 0.7320,\ 0.7407,\ 0.7461,\
+ 0.7498,\ 0.7524,\ 0.7544,\ 0.7559,\ 0.7570 .
+\]
+Each row satisfies $2c^2\le d^2$ and $c<0.6$. On the sphere $w_j\omega$ use the density $p_j(1+e\cdot\omega)+q_j(1-e\cdot\omega)$ with respect to normalized area. Put $Q_j=(c^2-(r-w_j)^2)_+$. The contribution to the convolution is
+\begin{equation}\label{cap}
+ \frac{Q_j^2}{8rw_jc^2}
+ \left[p_j+q_j+(p_j-q_j)t\left(1-\frac{Q_j}{6rw_j}\right)\right].
+\end{equation}
+Indeed the variable $u=\omega\cdot z/r$ has density $1/2$ on $[-1,1]$. The kernel is linear on the cap starting at $1-Q_j/(2rw_j)$ when $Q_j>0$. Its weighted mean of $u$ is $1-Q_j/(6rw_j)$, and the conditional mean of $e\cdot\omega$ at fixed $u$ is $tu$.
+
+Add a continuous density $(2|v|^{-6}+(12/k)|v|^{-7})/I_c$ on $|v|\ge R$. For $r\ge R+c$ the kernel sees only this exterior region as far as this density is concerned. Both powers are subharmonic away from zero, so its convolution dominates $2r^{-6}+(12/k)r^{-7}\ge H_1(r,t)$ there. The total mass and a lower bound at $se$ are
+\begin{eqnarray*}
+ M&=&\sum_j(p_j+q_j)+\frac5{c^3R^3}+\frac{45}{2kc^3R^4},\\
+ J_0&=&\sum_j\frac{p_j[c^2-\max\{(w_j-d)^2,(w_j-a)^2\}]_+^2}
+ {8aw_jc^2}\left(2-\frac{c^2}{6dw_j}\right).
+\end{eqnarray*}
+The latter follows from the $p_j$ terms in (\ref{cap}) with $t=1$, dropping other nonnegative contributions.
+
+Partition $[d,R+c]$ at the interior values of $w_j\pm c,b,2d$. On each interval verify that the sum of (\ref{cap}) minus $H_1$ is positive at the two endpoint functions of the allowed $t$ interval. Affinity gives the full range. Multiplication by $r^{13}$ produces polynomials with rational coefficients. A separate check on $[d,a]$, after multiplication by $s^{13}$, verifies that the right side of (\ref{force}) exceeds $-8.58$, contradicting (\ref{incident}).
+
+For clarity, on any test interval substitute $r=l+(u-l)v$ and write the polynomial as $\sum_{j=0}^n h_jv^j$. The Bernstein coefficients are
+\[
+ B_i=\sum_{j=0}^i h_j {i\choose j}/{n\choose j}.
+\]
+Their strict positivity suffices by the nonnegative partition of unity of the Bernstein basis. Otherwise bisect by repeated averaging of neighboring coefficients and repeat on both halves. The supplied data terminate successfully. The same test at the core uses the polynomials $r^{12}P(r)$ and $r^9[(P(r)+8.60)r^3-27]$ on their respective intervals. These verifications exclude all ten consecutive intervals, completing the contradiction and the proof of Proposition~\ref{sp}.\ep
+
+\section*{Reproducibility}
+From the directory \texttt{anc}, run \texttt{python3 -B verify\_frontier.py} and \texttt{python3 -B verify\_short.py} using Python 3.9 or later with assertions enabled. The first imports \texttt{verify\_shell.py} and writes \texttt{boundary19.csv}. Only the coordinate illustration and decimal displays use floating-point approximations. The second reads the integer coefficients for (\ref{cap}). Both scripts use only the standard library. The coordinates use the axis of the two centers as the third coordinate. The first two rows give the centers, the next two give the poles, and the remaining three groups of five give the common ring and the two outer rings, respectively. The finite checks complement the geometric and analytic arguments above.
+
+\medskip
+\noindent{\bfseries AI assistance.} OpenAI's ChatGPT was used extensively in developing the arguments, generating and testing the certificates, and drafting the manuscript. The computer checks do not constitute independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{blanc} X. Blanc and M. Lewin, The crystallization conjecture: a review, {\itshape EMS Surveys in Mathematical Sciences} {\bfseries 2} (2015), 255--306.
+\bibitem{double} J. Farges, M. F. de Feraudy, B. Raoult and G. Torchet, Cluster models made of double icosahedron units, {\itshape Surface Science} {\bfseries 156} (1985), 370--378.
+\bibitem{luo} S. Luo and J. Wei, On minima of differences of Epstein zeta functions and exact solutions to Lennard--Jones lattice energy, {\itshape Journal of the European Mathematical Society} (2025), published online, DOI 10.4171/JEMS/1682.
+\bibitem{luo3} S. Luo and J. Wei, On minima of 3D Lennard--Jones lattice energy and FCC-tetragonal-simple hexagonal phase transitions, arXiv:2611.19696 (2026).
+\bibitem{turci} F. Turci, G. Tarjus and C. P. Royall, From glass formation to icosahedral ordering by curving three-dimensional space, {\itshape Physical Review Letters} {\bfseries 118} (2017), 215501.
+\bibitem{solid} A. van Oosterom and J. Strackee, The solid angle of a plane triangle, {\itshape IEEE Transactions on Biomedical Engineering} {\bfseries BME-30} (1983), 125--126.
+\bibitem{yuh} S. A. Yuhjtman, A sensible estimate for the stability constant of the Lennard--Jones potential, arXiv:1501.05248 (2015).
+\end{thebibliography}
+\end{document}
