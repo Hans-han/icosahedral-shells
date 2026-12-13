@@ -1,0 +1,46 @@
+Checking python3 -B octa.py
+PASS template, 46 sites, 1035 squared distances, K4
+Checking python3 -B reflection.py
+PASS template, 46 sites, 1035 squared distances, K4
+PASS faces and scalar bounds: 20 faces, 90 intersecting pairs
+Checking python3 -B compression.py
+PASS template, 46 sites, 1035 squared distances, K4
+PASS compression. Numerators over 10^14: 207358708130853 20224512722691696
+Checking c++ -O3 -std=c++17 -fsanitize=undefined -fno-sanitize-recover=all pair.cpp -o pair-check
+Checking pair-check
+0 4
+1 32
+2 256
+3 2048
+4 16384
+5 17392
+6 22712
+7 13624
+8 5360
+9 1408
+10 32
+20486 single 2198 face
+Checking c++ -O3 -std=c++17 -fsanitize=undefined -fno-sanitize-recover=all fan.cpp -o fan-check
+Checking fan-check
+inner 0 418584
+inner 1 3130112
+inner 2 10311409
+inner 3 20360575
+inner 4 10524376
+inner 5 3133538
+inner 6 1988088
+inner 7 2129198
+inner 8 1979758
+inner 9 1347610
+0 4
+1 32
+2 192
+3 864
+4 2624
+5 8416
+6 18784
+7 40192
+8 91968
+9 13312
+10 4960
+PASS all requested checks

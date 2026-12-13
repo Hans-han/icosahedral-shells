@@ -1,0 +1,184 @@
+\documentclass[11pt,letterpaper]{article}
+\setlength{\textwidth}{456pt}\setlength{\textheight}{672pt}
+\setlength{\oddsidemargin}{7pt}\setlength{\evensidemargin}{7pt}
+\setlength{\topmargin}{-36pt}\setlength{\headheight}{12pt}
+\setlength{\headsep}{17pt}\setlength{\footskip}{29pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\clubpenalty=7000\widowpenalty=7000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pf}{\par\noindent{\itshape Proof.}\enspace}
+\newcommand{\ep}{\unskip\nobreak\hfill\hbox{\vrule height5pt width5pt}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A sharp triangle bound for contact graphs\\[4pt] of near-regular icosahedral shells\par}
+\medskip {\large Hans Han}\par
+\smallskip 13 December 2026
+\end{center}
+\medskip
+\noindent{\bfseries Abstract.}
+Consider twelve-site shells on a point set in three dimensions with minimum separation 0.756. Each shell has a distinct center in the set and fits a regular icosahedron of radius 0.96966241 with maximum positional error 0.004. Join two centers if their shells share a site. We give a computer-assisted proof that every edge of this graph lies in at most two triangles. Each triangle uses three different single-site contacts. Four shells on 46 sites attain the bound. For the isolated cluster with pair potential $r^{-12}-2r^{-6}$, a separate interval calculation excludes local energy minima throughout a neighborhood of the construction of radius 0.007 per site. The geometric theorem assumes the fits and does not establish crystallization.
+
+
+\section{Question and results}
+An icosahedron has twelve vertices, but its presence in one coordination shell does not specify how that shell can meet others. If two shells touch, how many further shells can touch both? We study this question for a precisely defined class of nearly regular shells. The graph records common sites, so an edge is not a bond defined by a cutoff between centers.
+
+Local cluster classification in liquids provides one motivation [1]. In finite Lennard--Jones optimization [2] one must distinguish a geometrically feasible motif from a stationary configuration. Our example illustrates this distinction using an explicit neighborhood. The thermodynamic crystallization problem reviewed in [3] requires additional information, including how often such motifs occur. We make no claim about that frequency or about the identity of the bulk ground state.
+
+Let $X$ be a finite set of points in three-dimensional Euclidean space, with pair distances at least $d=.756$. Put
+\[
+ a=.96966241,\quad \epsilon=.004,\quad \phi=(1+\sqrt5)/2,
+ \qquad h=a/\sqrt{2+\phi}.
+\]
+Let $P$ be the twelve cyclic permutations of $(0,\pm h,\pm\phi h)$, with independent signs. At each chosen center $A\in X$ choose twelve other sites of $X$ in bijection with $P$. There must exist an orthogonal map $Q_A$ such that the site assigned to $p$ is within $\epsilon$ of $A+Q_Ap$. One choice is fixed per center. Extra sites are allowed. A shell means the twelve sites, excluding the center. Two shell sites are adjacent if their template vertices are adjacent. The template edge length $\ell=2h$ is in $(1.019563,1.019564)$. The next template distance exceeds $1.64$, so adjacency is unambiguous.
+
+\begin{theorem}
+In the contact graph of any such selection, two shells meeting at a site share either that site alone or exactly the three vertices of a face. Each site is used by at most two shells. Each triangle of centers uses three distinct single-site contacts, with the two contact sites in each participating shell adjacent. Every graph edge belongs to at most two graph triangles. Equality holds on all six edges of an example with four centers and 46 sites.
+\end{theorem}
+
+\noindent In particular, if $S$ counts single-site edges and $T$ counts graph triangles, $3T\le 2S$. The example also attains equality here. A fixed edge cannot occur in three triangles even if the three extra centers are mutually nonadjacent.
+
+\begin{theorem}
+For the exact 46-site construction in Section 5, perturb each site independently by a vector of norm at most $.007$. Every resulting configuration admits a uniform compression reducing its total Lennard--Jones energy by more than $.02126$ in well-depth units. None is a free local minimum.
+\end{theorem}
+
+\noindent The perturbation is measured from a single labeled reference cluster, up to a common rigid motion. It is unrelated to the independent shell fits of Theorem 1. No external forces, periodic copies, cutoffs, or volume constraints enter Theorem 2.
+
+\section{A rotation cover and the two contact types}
+Use the following template indexing in the code. Take the signs of the second coordinate in order $-,+$ and, within each sign, those of the third in order $+,-$. For each pair take the three cyclic permutations beginning with the displayed one, moving the last coordinate to the front at each step. Append the center $p_{12}=0$. Thus $p_0=(0,-h,\phi h)$, $p_6=(0,h,\phi h)$ and $n=p_0/a$.
+
+Fix a shared site $O$ of shells at $A,B$. Place $A$ at zero in its template frame. By vertex transitivity the two assignments of $O$ can both be labeled $0$. The ideal positions, using the common site to translate the second template, are
+\[
+ A_i=p_i,\qquad B_j=p_0+Q(p_0-p_j).
+\]
+Here $Q$ ranges over proper rotations. Reflection fixing the anchor and the center is a template symmetry, so the minus sign imposes no restriction on orientation. The errors are at most $\epsilon$ and $3\epsilon$, respectively, from the two anchor errors and the terminal site error. The hypotheses do not exclude a center from serving as a site in a different shell. We therefore include both centers in the comparisons.
+
+\subsection*{Four charts}
+Represent a rotation by a unit quaternion and move a largest absolute coordinate to the scalar position by left multiplication by a signed quaternion unit. Divide by that scalar. The resulting quaternion $(1,b)$ has $b\in[-1,1]^3$. Undoing the left multiplication on the image is the identity or a half-turn about one of the three coordinate axes. These are the four charts. Boundary duplications have no effect.
+
+At depth $k$ let $f=2^k$. A cube of half-width $1/f$ has midpoint $c/f$ with integral $c$. Before the chart correction, the midpoint rotation of $v$ and a uniform displacement bound on it are
+\[
+ v+{2c\times(fv+c\times v)\over f^2+|c|^2},
+ \qquad {\sqrt{12}|v|\over\sqrt{f^2+|c|^2}} .
+\]
+Indeed the distance of $(f,c)$ from the line spanned by the actual quaternion is at most $\sqrt3$. Divide by the midpoint norm to bound the sine of the quaternion angle. The spatial rotation uses twice that angle.
+
+The certificate works in millionths of a length unit. The component pairs for the vertices and unit radii are $(509782,824844)$ and $(525731,850651)$. The norm error in either pair is below one unit. The integer midpoint division costs less than two units in norm. Apply the motion bound to the rounded vector, adding two units for a base site or twelve units for an attached site beyond its fitting allowance. The latter covers a rounded anchor, two endpoints in the difference and the division. Add fourteen units beyond motion for a unit dot product, covering both unit-vector roundings, rotation and final division. The integer square-root routine uses a floating-point seed corrected in both directions by squared integer comparisons.
+
+\subsection*{Classifying a pair}
+The check in \texttt{pair.cpp} processes $j=1,\ldots,12$ against $i=1,\ldots,12$. For a given $j$ let $e$ be its motion bound plus $4\epsilon$ and fourteen rounding units. If $e\ge d/2$ subdivide. Otherwise let $D$ denote the distance between the two midpoint predictions. If $D<d-e$, the sites must coincide. If also $D>e$, or if both are the distinct centers, reject the box. An unresolved center-to-vertex coincidence triggers subdivision. After a forced permissible match, further tests for the same $j$ may be skipped, since the sites assigned in $A$ are distinct.
+
+If there is no forced match for a given $j$, no coincidence is possible there, since $D\ge d-e>e$. After a full pass, accept a box only in one of the following two cases.
+
+\smallskip\noindent (i) There are no additional matches, the center distance exceeds $1.78$, and $(Qn)\cdot n>.68$.
+
+\smallskip\noindent (ii) There are exactly two additional matches. In each template their indices and zero form a face. The center distance is between $1.506$ and $1.58$.
+
+\smallskip\noindent
+The center distance test uses the midpoint distance with the same error allowance as a pair test. The dot test subtracts the motion and rounding allowances. Every other box is bisected in all three coordinates. At depths zero through ten the respective numbers of boxes visited are
+\[
+ 4,\ 32,\ 256,\ 2048,\ 16384,\ 17392,\ 22712,\ 13624,\ 5360,\ 1408,\ 32 .
+\]
+Of the terminal boxes, 20,486 pass the single-contact test and 2,198 the face test. All others are rejected. No depth-eleven box is needed. The counts refer to a cover, not a probability distribution.
+
+\section{Shared faces and triangles}
+We first show that across a face the adjoining shell is close to a specific reflection. Work in the frame of the first shell, and let $v_i$, $1\le i\le3$, denote the ideal face vertices with centroid $m$. The center of the second shell is $B$. Relabel its template so that its corresponding ideal sites are $B+Rv_i$ with $R$ orthogonal. The full symmetry group of an icosahedron acts transitively on ordered faces. Let $H$ be linear reflection through the plane perpendicular to $m$ and let $P_0$ be orthogonal projection on that plane.
+
+Choose $D=I$ or $H$ so $RD$ is proper. Centering the three discrepancies, each of norm at most $2\epsilon$, can only decrease their sum of squares. Since $D$ fixes the plane and
+$\sum_i(v_i-m)(v_i-m)^t=(\ell^2/2)P_0$, we get
+\[
+ \|(I-RD)P_0\|_F^2\le24\epsilon^2/\ell^2 .
+\]
+The operator norm of $I-RD$ is attained on the plane, which intersects the perpendicular plane of the rotation axis in at least a line. Thus $\|I-RD\|_{\mathrm{op}}<.020$. As $.76<|m|<.78$, the centroid discrepancy rules out $D=I$, which would give $|B|<.024$. For $D=H$ it gives
+\[
+ |B-2m|<.024,\qquad
+ |B+Rp-(2m+Hp)|<.024+.020a
+\]
+for every template vertex $p$. Each actual outer site of the second shell is within $.048$ of its reflected prediction.
+
+Two elementary facts about these predictions are checked by \texttt{reflection.py}. For each of the twenty faces, the minimum distance between a template vertex off the face and a reflected vertex off that face exceeds $1.17$. For each of the ninety unordered pairs of distinct faces meeting in at least one vertex, some pair of vertices in their two reflected templates has distance in $(.20,.40)$. The check evaluates
+\[
+ p\longmapsto p-2{(p-m)\cdot m\over |m|^2}m
+\]
+for each of the twelve vertices. Faces are enumerated as triples with all pairwise dot products positive. Consequently two face neighbors of a fixed center cannot use intersecting faces. For distinct intersecting faces the predicted pair remains distinct and closer than $.756$ after errors of at most $2(.048)$. For identical faces the two neighbor centers would be within $.048$.
+
+\subsection*{A shared site has at most two users}
+For two users the angle at the site is greater than $132^\circ$ for a single contact and greater than $100^\circ$ for a face contact. Indeed both radii are in $[a-\epsilon,.974]$. For fixed angle the largest possible distance on this interval is attained at endpoints. Equivalently use the cosine law, whose cosine decreases with opposite side length and increases in either radius here, together with
+\[
+ 1.78/1.948>\cos24^\circ,\qquad 1.506/1.948>\cos40^\circ.
+\]
+For three users the three angles sum to at most $360^\circ$, by applying the spherical triangle inequality through an antipode. Hence at least two contacts would have to be faces. They would be incident to the same shell and intersect at the given site, which was excluded.
+
+\subsection*{A graph triangle uses only single contacts}
+At one center the directions to two nonadjacent template sites after perturbation form an angle greater than $115^\circ$. The dot product of their displacements is at most
+$-a^2/\sqrt5+2a\epsilon+\epsilon^2<-.43(.974)^2$.
+For a single contact the direction to the shared site is within $24^\circ$ of the ray to the other center. In the cosine law the lower bound on the cosine of this base angle is $1.78/1.948$, using the upper radius bound on both sides. For a face contact the direction to the centroid of the three actual shared sites is within $2^\circ$ of the other center ray, by $|B-2m|<.024$ and the centroid error $\epsilon$.
+
+Suppose $A,B,C$ form a triangle with $BC$ a face contact. The angle at $A$ is less than $67^\circ$ since $|AB|,|AC|>1.506$ and $|BC|\le1.58$. Here we use the lower bound $2b\sin(\theta/2)$ on the opposite side for two sides of length at least $b$. The rays to the centroids of the two contact sets in $A$ have angle less than $67^\circ+2(24^\circ)=115^\circ$, counting a single site as its own centroid. Yet the sets are disjoint by the two-user result. Each cross distance is above $1.17-.048-.004>1.028$ by reflection across the face of $BC$. No cross pair is adjacent, since a perturbed edge is shorter than $1.028$. All cross angles exceed $115^\circ$, and so does the angle between the two centroid rays by summing the negative dot-product bounds and applying the triangle inequality. This is a contradiction.
+
+For three single contacts the angle at each center is again below $67^\circ$, now using the lower length $1.78$ and upper length $1.948$. Thus the two sites used at each center subtend less than $115^\circ$ and must be adjacent.
+
+\section{Bounding the number of triangles at an edge}
+Fix a single contact $AB$ at $O$. Any third center $C$ completing a triangle uses two sites $P_i$ and $R_j$, neighbors of $O$ in the first and second shell respectively. They are adjacent in the third shell. Different third centers require distinct indices $i$ by the two-user result. The checker \texttt{fan.cpp} looks for three possible indices $i$, allowing the orientation of each third shell to be chosen independently.
+
+Use the outer boxes of Section 2 for $B$. Retain only boxes allowing $(Qn)\cdot n>.68$ and the required separation between the nonanchor lists of $A$ and $B$. For each of the five choices of $i$ test the five choices of $j$. The midpoint distance must meet $[1.019563,1.019564]$ after allowing for both position errors and a further $2\epsilon$ from the edge in $C$. Reject if fewer than three indices $i$ survive.
+
+From depth eight on, each remaining pair must also pass an inner rotation cover for $C$. By transitivity on ordered edges and reflection fixing an ordered edge we can use
+\[
+ C_t=p_i+W(p_t-p_0)
+\]
+with proper $W$, index zero corresponding to $P_i$ and index six to $R_j$. These predictions have the same attached-site error bounds as before. Cover $W$ in the four charts. The prediction for index six must agree with $B_j$ within the two errors. Compare every other nonanchor site of $C$ against $A$ except $P_i$ and against $B$ except $R_j$, counting $O$ once. The sites compared must be distinct. Reject if the midpoint distance plus error is below $d$. Skipping tests with large errors only enlarges the surviving set. At inner depth nine allow an undecided box as a possible extension.
+
+An index $i$ survives if some $j$ allows a possible extension. Subdivide an outer box only if at least three such indices remain. The counts before testing are
+\[
+ \begin{array}{c|rrrrrr}
+ k&0&1&2&3&4&5\\
+ \hbox{boxes}&4&32&192&864&2624&8416\\
+ k&6&7&8&9&10&11\\
+ \hbox{boxes}&18784&40192&91968&13312&4960&0
+ \end{array}
+\]
+The code reports failure if an outer box survives depth ten. None does, proving the upper bound.
+
+\section{A sharp construction on 46 sites}
+Take the six octahedron sites $\pm(2h/\sqrt2)e_i$ with $e_i$ the three coordinate unit vectors. On the four triangular faces whose three signs have product $+1$, attach a regular icosahedral shell with the center on the exterior side. For the positive face let $U_i$ be the cyclic permutations of $(0,h,\phi h)$ and $W_i=(2h/\sqrt2)e_i$. Write $M,L_0$ for the two centroids and $n_0=(1,1,1)/\sqrt3$. The map applied to each template site $x$ is
+\[
+ L_0+{2\over (2h)^2}\sum_i ((x-M)\cdot(U_i-M))(W_i-L_0)
+ -((x-M)\cdot n_0)n_0 .
+\]
+The planar term is an isometry on the plane parallel to the faces, by the centered equilateral triangle identity. The normal term reverses the normal. Apply the sign changes to obtain the other three copies. Each pair of the four chosen faces has one common vertex. The six anchors and four groups of ten other sites give 46 sites. The rational interval calculation in \texttt{octa.py} encloses all 1035 pair distances, with minimum greater than $.96966$. Square roots are enclosed by integer square roots on a $10^{-18}$ grid. Thus the selected graph is $K_4$ and each edge has multiplicity two. This proves sharpness and completes Theorem 1.\ep
+
+\subsection*{A neighborhood excluded by uniform compression}
+For a free cluster with pair distances $r_{ij}$ define $A=\sum_{i<j}r_{ij}^{-12}$ and $B=\sum_{i<j}r_{ij}^{-6}$, now using letters for scalars. Under uniform scaling by $t>0$ the energy satisfies
+\[
+ E(t)=At^{-12}-2Bt^{-6},\quad E'(1)=12(B-A),
+ \qquad E(1)-\min_{t>0}E(t)={(B-A)^2\over A}.
+\]
+These identities follow by completing the square in $t^{-6}$. If $B>A$, arbitrarily small compressions decrease energy, and the optimal scale is $(A/B)^{1/6}$.
+
+Let $[l_{ij},u_{ij}]$ enclose the exact reference distance. Under the stated perturbations the distance belongs to $[l_{ij}-.014,u_{ij}+.014]$, denoted $[l,u]$ for this pair. All lower endpoints are positive. For $g(r)=r^{-6}-r^{-12}$ the minimum on this interval is at an endpoint by concavity of $z-z^2$ in $z=r^{-6}$. Thus the following bounds hold simultaneously, without any independence assumption on pair distances:
+\[
+ B-A\ge\sum_{i<j}\min\{g(l),g(u)\},\qquad
+ A\le\sum_{i<j}l^{-12}.
+\]
+Using the exact construction, \texttt{compression.py} rounds the lower summands down and the upper ones up in units of $10^{-14}$. The resulting bounds are
+\[
+ B-A\ge 2.07358708130853,\qquad A\le202.24512722691696 .
+\]
+They give the strict energy reduction in Theorem 2.\ep
+
+This argument excludes a neighborhood for the isolated cluster. If this cluster is embedded in a larger configuration, interactions with external sites contribute to the dilation derivative. Neither the sign nor the gap above is asserted for that setting.
+
+\section*{Reproducibility and limitations}
+The ancillary directory contains the checkers and a rounded XYZ file for visualization. Run \texttt{python3 -B run.py} there with Python 3.9 or later and a C++17 compiler. The Python checks use rational intervals. In \texttt{reflection.py} the trigonometric comparisons use Machin's formula, alternating arctangent bounds and a Taylor remainder. The C++ checks use signed 64-bit integers. At depths at most eleven the cube coordinates are bounded by 2048 and the rounded input vectors have length below two million in grid units. The cross products in the midpoint expression, including the factor two, are below $10^{15}$ in magnitude. All squared comparisons fit the same integer type. A run with undefined-behavior checks is included. The enumeration is a computer-assisted proof subject to scrutiny of the reductions and code. This is not a formal proof in a proof assistant.
+
+\smallskip\noindent{\bfseries Disclosure.} OpenAI ChatGPT was used extensively for deriving arguments, writing and checking code, and drafting this manuscript. This version is a preprint for independent review.
+
+\section*{References}
+\noindent [1] A. Malins, S. R. Williams, J. Eggers and C. P. Royall, Identification of structure in condensed matter with the topological cluster classification, {\itshape J. Chem. Phys.} 139 (2013), 234506. DOI 10.1063/1.4832897.
+
+\smallskip\noindent [2] D. J. Wales and J. P. K. Doye, Global optimization by basin-hopping and the lowest energy structures of Lennard-Jones clusters containing up to 110 atoms, {\itshape J. Phys. Chem. A} 101 (1997), 5111--5116. DOI 10.1021/jp970984n.
+
+\smallskip\noindent [3] X. Blanc and M. Lewin, The crystallization conjecture: a review, arXiv:1504.01153 (2015).
+\end{document}
+
